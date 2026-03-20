@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KOREA TRIP 2026 | LIVELY SKY BLUE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --sky-blue: #87CEEB;   /* 天空藍 */
+            --slate-grey: #4F5D75; /* 板岩灰 */
+            --marble: #E5E5E5;
+        }
+
+        body {
+            background: var(--marble);
+            background-image: url('https://www.transparenttextures.com/patterns/white-marble.png');
+            font-family: 'Barlow Condensed', sans-serif;
+            color: var(--slate-grey);
+            padding-bottom: 120px;
+        }
+
+        .title-font { font-family: 'Archivo Black', sans-serif; }
+        .font-marker { font-family: 'Permanent Marker', cursive; }
+
+        /* Neubrutalism 硬陰影圓角卡片 */
+        .brutal-card {
+            background: white;
+            border: 4px solid var(--slate-grey);
+            border-radius: 30px;
+            box-shadow: 8px 8px 0px 0px var(--slate-grey);
+            transition: all 0.1s;
+            overflow: hidden;
+        }
+        .brutal-card:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px 0px var(--slate-grey);
+        }
+
+        /* 標題活潑膠囊 (Lively Capsule) */
+        .title-capsule {
+            display: inline-block;
+            background: var(--sky-blue);
+            color: white;
+            padding: 8px 25px; /* 胖胖的膠囊 */
+            border: 4px solid var(--slate-grey);
+            border-radius: 50px; /* 超圓角 */
+            text-shadow: 3px 3px 0px var(--slate-grey),
+                        -1px -1px 0px var(--slate-grey),
+                         1px -1px 0px var(--slate-grey),
+                        -1px  1px 0px var(--slate-grey);
+            -webkit-text-stroke: 1px rgba(255,255,255,0.3); /* 白色細描邊 */
+            box-shadow: 6px 6px 0px rgba(79, 93, 117, 0.4);
+        }
+
+        /* 活潑手寫體 (Lively Chalk) */
+        .font-marker.lively-tag {
+            font-size: 24px;
+            color: white;
+            -webkit-text-stroke: 1.5px var(--sky-blue);
+            text-shadow: 2px 2px 0px var(--slate-grey),
+                         4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        /* 圓角圖標容器 */
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: var(--sky-blue);
+            border: 3px solid var(--slate-grey);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 0px var(--slate-grey);
+            color: #fff;
+        }
+
+        /* 寵物相框 */
+        .pet-frame {
+            background: white;
+            border: 8px solid white;
+            outline: 4px solid var(--slate-grey);
+            border-radius: 40px;
+            box-shadow: 8px 8px 0px 0px var(--slate-grey);
+            aspect-ratio: 1/1;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="p-6">
+
+    <header class="mb-10 p-4">
+        <h1 class="title-font uppercase italic leading-none flex flex-col items-center">
+            <span class="text-6xl inline-block -rotate-6 text-white" 
+                  style="-webkit-text-stroke: 3px var(--slate-grey); text-shadow: 4px 4px 0px var(--sky-blue);">
+                KOREA
+            </span>
+            <span class="title-capsule text-3xl mt-4 rotate-8">
+                TRIP 2026
+            </span>
+        </h1>
+        <p class="font-marker lively-tag mt-8 ml-8 -rotate-3"># Sky_Blue_Vibe</p>
+    </header>
+
+    <section class="brutal-card p-6 mb-10 bg-[#87CEEB] text-white rounded-[35px]">
+        <div class="flex justify-between items-center mb-4">
+            <span class="title-font text-xl italic uppercase">KRW ➔ TWD</span>
+            <input type="number" id="krwInput" placeholder="輸入金額" 
+                   class="w-32 bg-[#4F5D75] text-white p-3 rounded-2xl border-2 border-white focus:outline-none text-center font-bold text-lg">
+        </div>
+        <button onclick="convertCurrency()" 
+                class="w-full bg-[#4F5D75] py-4 rounded-2xl title-font text-xl border-2 border-white active:scale-95 shadow-lg text-[#87CEEB]">
+            CALCULATE
+        </button>
+        <p class="mt-4 text-center text-4xl title-font font-black" id="twdResult" style="text-shadow: 2px 2px 0px var(--slate-grey);">≈ NT$ 0</p>
+    </section>
+
+    <div class="grid grid-cols-2 gap-5 mb-10">
+        <div class="brutal-card col-span-2 p-6 flex justify-between items-center relative">
+            <div>
+                <h2 class="title-font text-3xl italic">TIMELINE</h2>
+                <p class="font-bold text-slate-400">7.03 - 7.08 SEOUL</p>
+            </div>
+            <div class="icon-box rotate-12"><i class="fa-solid fa-map-location-dot text-2xl"></i></div>
+        </div>
+
+        <div class="brutal-card p-4 flex flex-col items-center justify-center aspect-square">
+            <div class="icon-box mb-2 rounded-full"><i class="fa-solid fa-wallet text-xl"></i></div>
+            <span class="title-font text-sm uppercase">Budget</span>
+        </div>
+
+        <div class="brutal-card p-4 flex flex-col items-center justify-center aspect-square text-white" style="background: var(--slate-grey);">
+            <div class="icon-box mb-2 bg-white text-[#4F5D75]"><i class="fa-solid fa-suitcase text-xl"></i></div>
+            <span class="title-font text-sm uppercase">Packing</span>
+        </div>
+
+        <div class="brutal-card p-4 flex flex-col items-center justify-center aspect-square">
+            <div class="icon-box mb-2"><i class="fa-solid fa-bag-shopping text-xl"></i></div>
+            <span class="title-font text-sm uppercase">Gifts</span>
+        </div>
+
+        <div class="pet-frame relative">
+            <img id="petImg" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500" 
+                 class="w-full h-full object-cover transition-opacity duration-500">
+            <div class="absolute bottom-2 left-0 w-full text-center font-marker text-[#4F5D75] text-sm">Bestie ✨</div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 w-full p-6 bg-transparent pointer-events-none">
+        <button class="pointer-events-auto w-full bg-[#4F5D75] text-[#87CEEB] border-4 border-[#87CEEB] py-4 rounded-full title-font text-2xl italic tracking-tighter shadow-2xl active:translate-y-1 transition-all">
+            + NEW RECORD
+        </button>
+    </div>
+
+    <script>
+        function convertCurrency() {
+            const krw = document.getElementById('krwInput').value;
+            const res = document.getElementById('twdResult');
+            const result = Math.round(krw * 0.023);
+            res.innerText = `≈ NT$ ${result.toLocaleString()}`;
+        }
+
+        const images = [
+            "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500",
+            "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=500",
+            "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500"
+        ];
+        let i = 0;
+        setInterval(() => {
+            const imgEl = document.getElementById('petImg');
+            imgEl.style.opacity = 0;
+            setTimeout(() => {
+                i = (i + 1) % images.length;
+                imgEl.src = images[i];
+                imgEl.style.opacity = 1;
+            }, 500);
+        }, 3500);
+    </script>
+</body>
+</html>
